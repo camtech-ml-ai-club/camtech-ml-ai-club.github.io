@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CamTech Applied ML &amp; AI Club</title>
 <meta name="description" content="A student-led, project-based machine learning club at Cambodia University of Technology and Science (CamTech), Phnom Penh, Cambodia.">
+<script>(function(){try{var t=localStorage.getItem('camtech-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#overview">Skip to content</a>
+
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -16,50 +20,85 @@
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <rect x="1" y="1" width="38" height="38" rx="11" fill="#c8402f"/>
         <path d="M27.5 13.2A9.5 9.5 0 1 0 27.5 26.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="27.5" cy="13.2" r="2.6" fill="#fff"/><circle cx="27.5" cy="26.8" r="2.6" fill="#fff"/>
+        <circle cx="27.5" cy="13.2" r="2.6" fill="#fff"/>
+        <circle cx="27.5" cy="26.8" r="2.6" fill="#fff"/>
         <circle cx="13" cy="20" r="2.6" fill="#f6d38a"/>
-        <path d="M20 20h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="#fff"/>
+        <path d="M20 20h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="2" fill="#fff"/>
       </svg>
-      <span class="brand-text"><span class="brand-name">CamTech ML &amp; AI Club</span><span class="brand-sub">CamTech · Phnom Penh, Cambodia</span></span>
+      <span class="brand-text">
+        <span class="brand-name">CamTech ML &amp; AI Club</span>
+        <span class="brand-sub">CamTech · Phnom Penh, Cambodia</span>
+      </span>
     </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#overview">Overview</a>
-      <a href="#vision">Vision</a>
-      <a href="#structure">Structure</a>
-      <a href="#curriculum">Curriculum</a>
-      <a href="#safety">AI Safety</a>
-      <a href="#projects">Projects</a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+      <a href="#overview" data-section="overview">Overview</a>
+      <a href="#vision" data-section="vision">Vision</a>
+      <a href="#structure" data-section="structure">Structure</a>
+      <a href="#curriculum" data-section="curriculum">Curriculum</a>
+      <a href="#safety" data-section="safety">AI Safety</a>
+      <a href="#projects" data-section="projects">Projects</a>
     </nav>
+
     <div class="nav-right">
-      <a class="btn" href="#curriculum">Explore the curriculum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="icon-btn" id="cmd-open" type="button" aria-label="Quick jump search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="kbd-hint">Ctrl K</span>
+      </button>
+      <button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn" href="#curriculum">
+        Explore curriculum
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
 <main id="top">
+  <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <svg class="deco deco-left" viewBox="0 0 150 190" fill="none" stroke="#c8402f" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
-      <path d="M20 20 75 50 20 80 75 110 20 140 75 170" opacity=".8"/>
-      <path d="M75 50 130 80 75 110 130 140 75 170" opacity=".55"/>
-      <path d="M20 80 75 50M20 140 75 110M75 110 130 80M75 170 130 140" opacity=".45"/>
-      <g fill="#f8f5ef"><circle cx="20" cy="20" r="4.5"/><circle cx="75" cy="50" r="4.5"/><circle cx="20" cy="80" r="4.5"/><circle cx="130" cy="80" r="4.5"/><circle cx="75" cy="110" r="4.5"/><circle cx="20" cy="140" r="4.5"/><circle cx="130" cy="140" r="4.5"/><circle cx="75" cy="170" r="4.5"/></g>
-      <circle cx="75" cy="110" r="4.5" fill="#c8402f" stroke="none"/>
-    </svg>
-    <svg class="deco deco-right" viewBox="0 0 150 150" fill="none" stroke="#c9962f" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
-      <circle cx="75" cy="75" r="22"/><circle cx="75" cy="75" r="42" stroke-dasharray="3 6"/><circle cx="75" cy="75" r="64"/>
-      <path d="M75 75 117 75M75 75 54 111.4M75 75 54 38.6" opacity=".7"/>
-      <circle cx="117" cy="75" r="5" fill="#f8f5ef"/><circle cx="54" cy="111.4" r="5" fill="#f8f5ef"/><circle cx="54" cy="38.6" r="5" fill="#f8f5ef"/>
-      <circle cx="75" cy="75" r="5" fill="#c9962f" stroke="none"/>
-      <circle cx="75" cy="11" r="4" fill="#c8402f" stroke="none"/>
-    </svg>
     <div class="wrap">
-      <span class="hero-kicker"><b>CamTech</b> · Phnom Penh, Cambodia</span>
+      <span class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span><b>CamTech</b> · Phnom Penh, Cambodia · Mondays 1:30–4:30 PM</span>
       <h1 id="hero-title"><span>CamTech Applied</span><span>ML &amp; <em>AI Club</em></span></h1>
       <p class="hero-lead">Applied machine learning, learned by building, with AI safety from the start.</p>
       <div class="hero-actions">
-        <a class="btn" href="#overview">Discover the club <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn" href="#overview">
+          Discover the club
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#curriculum">Browse 3-year curriculum</a>
         <a class="btn btn-ghost" href="#structure">Meet the team</a>
+      </div>
+
+      <!-- Interactive ML Playground Stage -->
+      <div class="hero-stage" aria-label="Interactive machine learning sandbox">
+        <div class="stage-bar">
+          <div class="stage-tabs" role="tablist" aria-label="Interactive canvas mode">
+            <button class="stage-tab active" type="button" role="tab" aria-selected="true" data-hero-mode="neural">Neural Graph</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-hero-mode="boundary">Decision Boundary</button>
+          </div>
+          <div class="stage-controls" id="hero-stage-controls">
+            <span id="hero-stage-hint">Move cursor to light paths · Click any node to send a forward pass</span>
+            <button class="stage-pill-btn" id="hero-pulse-btn" type="button">Pulse forward pass</button>
+            <button class="stage-pill-btn is-a" id="hero-class-btn" type="button" hidden>Placing: Class A (Red)</button>
+            <button class="stage-pill-btn" id="hero-reset-btn" type="button" hidden>Reset points</button>
+          </div>
+        </div>
+        <div class="stage-canvas-wrap">
+          <canvas id="hero-lab-canvas" aria-label="Interactive neural network and decision boundary visualization"></canvas>
+        </div>
+        <div class="stage-footer">
+          <span id="hero-caption">Interactive model diagram · 4-layer feed-forward signal propagation</span>
+          <span class="stage-readout" id="hero-readout">Pass #1 · Ready</span>
+        </div>
       </div>
     </div>
   </section>
@@ -67,9 +106,9 @@
   <!-- 1. OVERVIEW -->
   <section class="section" id="overview" aria-labelledby="overview-title">
     <div class="wrap">
-      <div class="band">
+      <div class="band reveal" id="overview-band">
         <div>
-          <div class="band-icon"><svg style="width:46px;height:46px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 3.5 8 12 12.5 20.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg></div>
+          <div class="band-icon"><svg style="width:44px;height:44px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 3.5 8 12 12.5 20.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg></div>
           <h2 id="overview-title">What is the <span class="accent">club?</span></h2>
         </div>
         <div>
@@ -78,7 +117,7 @@
         </div>
       </div>
 
-      <div class="facts">
+      <div class="facts reveal">
         <div class="fact"><b>Nov 2026</b><span>Club started</span></div>
         <div class="fact"><b>Dec 2026</b><span>First members joined</span></div>
         <div class="fact"><b>3 years</b><span>Project-based curriculum, one track per year</span></div>
@@ -86,17 +125,17 @@
       </div>
 
       <div class="subhead"><h3>Who we are</h3></div>
-      <div class="grid g3">
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.8 4.5 4.4"/></svg><h4>Open to every year</h4><p style="margin-top:8px">Open to Year 1, Year 2 and Year 3 students, at any level. No programming experience is needed to start.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 19.5c.5-3 2.7-4.8 5.5-4.8s5 1.8 5.5 4.8M2 18.5c.3-2 1.5-3.3 3.2-3.6M22 18.5c-.3-2-1.5-3.3-3.2-3.6"/></svg><h4>Student-led</h4><p style="margin-top:8px">Run by student founders and Year 2 / Year 3 student leads. Juniors learn the fundamentals, and experienced members lead and mentor projects.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg><h4>Three learning paths</h4><p style="margin-top:8px">Each member chooses a path: Learn Machine Learning, Train Your Project Model, or Both. Members may switch path at the start of any term.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="11" rx="1.8"/><path d="M12 15v4M8.5 20.5 12 19l3.5 1.5"/><path d="M7.5 11.5 10 9l2 1.5 4-4"/></svg><h4>No exams or grades</h4><p style="margin-top:8px">Every term ends with a presentation and friendly, specific feedback.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8h5.4c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.5Z"/></svg><h4>Project first for Year 1</h4><p style="margin-top:8px">First-year students pick a project first and are then taught the fundamentals that project needs.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h4>Safety in every project</h4><p style="margin-top:8px">The club supports student project teams, and each team is required to include a safety or evaluation check on its own project.</p></article>
+      <div class="grid g3 reveal">
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.8 4.5 4.4"/></svg><h4>Open to every year</h4><p>Open to Year 1, Year 2 and Year 3 students, at any level. No programming experience is needed to start.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 19.5c.5-3 2.7-4.8 5.5-4.8s5 1.8 5.5 4.8M2 18.5c.3-2 1.5-3.3 3.2-3.6M22 18.5c-.3-2-1.5-3.3-3.2-3.6"/></svg><h4>Student-led</h4><p>Run by student founders and Year 2 / Year 3 student leads. Juniors learn the fundamentals, and experienced members lead and mentor projects.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg><h4>Three learning paths</h4><p>Each member chooses a path: Learn Machine Learning, Train Your Project Model, or Both. Members may switch path at the start of any term.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="11" rx="1.8"/><path d="M12 15v4M8.5 20.5 12 19l3.5 1.5"/><path d="M7.5 11.5 10 9l2 1.5 4-4"/></svg><h4>No exams or grades</h4><p>Every term ends with a presentation and friendly, specific feedback.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8h5.4c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.5Z"/></svg><h4>Project first for Year 1</h4><p>First-year students pick a project first and are then taught the fundamentals that project needs.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h4>Safety in every project</h4><p>The club supports student project teams, and each team is required to include a safety or evaluation check on its own project.</p></article>
       </div>
 
       <div class="subhead"><h3>What we do</h3></div>
-      <div class="rows" role="table" aria-label="Club activities">
+      <div class="rows reveal" role="table" aria-label="Club activities">
         <div class="row head" role="row"><span role="columnheader">Activity</span><span role="columnheader">When</span></div>
         <div class="row" role="row"><span class="a" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Workshops</span><span class="w" role="cell">Mondays, 1:30–4:30 PM</span></div>
         <div class="row" role="row"><span class="a" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 4v-4H6a2 2 0 0 1-2-2v-8Z"/><path d="M8 8h8M8 11.5h5"/></svg>Q&amp;A and follow-up sessions</span><span class="w" role="cell">Whenever we can, through chat</span></div>
@@ -107,7 +146,7 @@
       </div>
 
       <div class="subhead"><h3>How we work</h3></div>
-      <div class="grid g2">
+      <div class="grid g2 reveal">
         <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.5 5l-3 14"/></svg><h4>Learn by building</h4></div><p>Every term, members build something real, and at the end of the term each team presents to the club and receives friendly, specific feedback.</p></article>
         <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 4v-4H6a2 2 0 0 1-2-2v-8Z"/><path d="M8 8h8M8 11.5h5"/></svg><h4>Understand your code</h4></div><p>Every member must be able to explain their team's code and decisions. At each end-of-term presentation any team member may be asked to explain part of the code or a choice the team made.</p></article>
         <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7.5" width="16" height="11.5" rx="3"/><path d="M12 4v3.5M9 12.5v1.5M15 12.5v1.5M9.5 16.5h5"/><circle cx="12" cy="3.5" r=".8" fill="currentColor"/></svg><h4>Use AI honestly</h4></div><p>Members are encouraged to use AI agents as study and coding partners, as long as they understand and can explain what they build. Each team keeps an AI-use log.</p></article>
@@ -124,17 +163,17 @@
         <span class="section-kicker">Vision and purpose</span>
         <h2 id="vision-title">Safety as part of <span class="accent">building AI</span></h2>
       </div>
-      <p class="pull">“Our aim, as future AI engineers, is that Cambodia's next generation treats safety as part of building AI, <em>not an afterthought</em>.”</p>
+      <p class="pull reveal">“Our aim, as future AI engineers, is that Cambodia's next generation treats safety as part of building AI, <em>not an afterthought</em>.”</p>
 
       <div class="subhead"><h3>Why the club exists</h3></div>
-      <div class="grid g3">
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.8v13.7c3.5-.3 6 .2 8 1.7 2-1.5 4.5-2 8-1.7V4.8c-3.5-.3-6 .2-8 1.7Z"/><path d="M12 6.5v13.7"/></svg><h4>Theory without practice</h4><p style="margin-top:8px">CamTech students learn AI and machine learning in theory, but there are few chances to apply them to real problems. The club gives students a place to practise the full applied machine learning workflow, from collecting and labelling data to building and testing a model for a specific task.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg><h4>Wanting to build, without a starting point</h4><p style="margin-top:8px">Many students want to build real machine learning projects but do not know where to start or who to ask. The club is a structured space where senior students guide juniors through a real project, from the data to a working model.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h4>AI safety rarely in the coursework</h4><p style="margin-top:8px">Cambodia is training a growing group of AI engineers, and AI safety is rarely part of their coursework. Future engineers can learn to build AI systems without learning how those systems can fail or how to make them safer.</p></article>
+      <div class="grid g3 reveal">
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.8v13.7c3.5-.3 6 .2 8 1.7 2-1.5 4.5-2 8-1.7V4.8c-3.5-.3-6 .2-8 1.7Z"/><path d="M12 6.5v13.7"/></svg><h4>Theory without practice</h4><p>CamTech students learn AI and machine learning in theory, but there are few chances to apply them to real problems. The club gives students a place to practise the full applied machine learning workflow, from collecting and labelling data to building and testing a model for a specific task.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg><h4>Wanting to build, without a starting point</h4><p>Many students want to build real machine learning projects but do not know where to start or who to ask. The club is a structured space where senior students guide juniors through a real project, from the data to a working model.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h4>AI safety rarely in the coursework</h4><p>Cambodia is training a growing group of AI engineers, and AI safety is rarely part of their coursework. Future engineers can learn to build AI systems without learning how those systems can fail or how to make them safer.</p></article>
       </div>
 
       <div class="subhead"><h3>Founded to learn by building</h3></div>
-      <div class="band" style="padding-top:48px;padding-bottom:48px">
+      <div class="band reveal" style="padding-top:40px;padding-bottom:40px">
         <div><h3 style="font-size:34px">Founded in 2026</h3></div>
         <div>
           <p>The club was founded in 2026 by Heng Panhavuth (Founder) with co-founders Chea Mengly and Yan Nazim. It was created to give students a place to learn applied machine learning by building it: members work on real-world problems and create projects that strengthen their portfolios, while also learning how AI is fundamentally built and how it has evolved.</p>
@@ -143,7 +182,7 @@
       </div>
 
       <div class="subhead"><h3>Our objectives</h3></div>
-      <div class="g2 grid" style="align-items:start">
+      <div class="g2 grid reveal" style="align-items:start">
         <ol class="obj">
           <li>Teach practical data labelling and dataset-building skills.</li>
           <li>Train members to build, evaluate and improve task-specific models.</li>
@@ -157,15 +196,65 @@
         </div>
       </div>
 
-      <div class="subhead"><h3>Three learning paths</h3></div>
-      <table class="paths">
-        <thead><tr><th>Path</th><th>Who it is for</th><th>What members do</th></tr></thead>
-        <tbody>
-          <tr><td>Learn Machine Learning</td><td>Members with no project of their own yet</td><td>Follow the year curriculum and all workshops, practising on a dataset provided by the leads or a public one.</td></tr>
-          <tr><td>Train Your Project Model</td><td>Members who already have a project and data, for example from an internship or a course</td><td>Attend the workshops and use the follow-up sessions through chat as trainer time on their own data and model.</td></tr>
-          <tr class="rec"><td>Both (recommended)</td><td>Most members</td><td>Follow the curriculum and apply each topic directly to their own project.</td></tr>
-        </tbody>
-      </table>
+      <div class="subhead">
+        <h3>Three learning paths</h3>
+        <span class="subhead-hint">Toggle your situation to match a path, or click any card directly</span>
+      </div>
+      <div class="path-finder reveal" id="path-finder">
+        <div class="pf-controls">
+          <div class="pf-group">
+            <span class="pf-label">1. Do you already have a project and dataset?</span>
+            <div class="seg-pills" role="group" aria-label="Have a project and dataset">
+              <button class="seg-pill" type="button" data-pf-proj="no">Not yet</button>
+              <button class="seg-pill active" type="button" data-pf-proj="yes">Yes (course / internship)</button>
+            </div>
+          </div>
+          <div class="pf-group">
+            <span class="pf-label">2. Do you want weekly curriculum workshops too?</span>
+            <div class="seg-pills" role="group" aria-label="Want weekly workshops">
+              <button class="seg-pill active" type="button" data-pf-learn="yes">Yes, follow the track</button>
+              <button class="seg-pill" type="button" data-pf-learn="no">Just trainer support</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pf-banner" id="pf-banner" aria-live="polite">
+          <span>Recommended match: <b id="pf-match-name">Both (recommended)</b> — <span id="pf-match-why">Follow the weekly curriculum and apply every topic directly to your own project.</span></span>
+          <span class="subhead-hint">Switchable at the start of any term</span>
+        </div>
+
+        <div class="path-cards">
+          <button class="path-card" type="button" data-path="learn">
+            <div class="path-card-head">
+              <h4>Learn Machine Learning</h4>
+              <span class="path-tag">Path 01</span>
+            </div>
+            <div class="path-meta"><strong>Who it is for:</strong> Members with no project of their own yet</div>
+            <p class="path-desc">Follow the year curriculum and all workshops, practising on a dataset provided by the leads or a public one.</p>
+            <div class="path-out"><b>End-of-term output:</b> The term's output, done on a practice dataset.</div>
+          </button>
+
+          <button class="path-card" type="button" data-path="train">
+            <div class="path-card-head">
+              <h4>Train Your Project Model</h4>
+              <span class="path-tag">Path 02</span>
+            </div>
+            <div class="path-meta"><strong>Who it is for:</strong> Members who already have a project and data, for example from an internship or a course</div>
+            <p class="path-desc">Attend the workshops and use the follow-up sessions through chat as trainer time on their own data and model.</p>
+            <div class="path-out"><b>End-of-term output:</b> A working model for their own project.</div>
+          </button>
+
+          <button class="path-card is-selected" type="button" data-path="both">
+            <div class="path-card-head">
+              <h4>Both (recommended)</h4>
+              <span class="path-tag">Recommended</span>
+            </div>
+            <div class="path-meta"><strong>Who it is for:</strong> Most members</div>
+            <p class="path-desc">Follow the curriculum and apply each topic directly to their own project.</p>
+            <div class="path-out"><b>End-of-term output:</b> The term's output, done on their own project.</div>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -179,66 +268,88 @@
         <p>The club is run by eight student leaders: a President and Founder, two deputies, Chea Mengly and Yan Nazim, and the Vice Presidents. They are supervised by the club's faculty advisor.</p>
       </div>
 
-      <div class="org">
-        <div class="person sup">
-          <span class="role">Current Supervisor and Faculty Advisor</span>
-          <span class="name">Dechkunn Chhay</span>
-          <span class="desc">Supervises the club and supports its vision and ambitions.</span>
-        </div>
-        <div class="vline" aria-hidden="true"></div>
+      <div class="org-filters" role="group" aria-label="Filter club leadership roles">
+        <button class="filter-pill active" type="button" data-org-filter="all">All 9</button>
+        <button class="filter-pill" type="button" data-org-filter="exec">Executive &amp; Advising</button>
+        <button class="filter-pill" type="button" data-org-filter="design">Instruction &amp; Design</button>
+        <button class="filter-pill" type="button" data-org-filter="workshops">Workshops &amp; Curriculum</button>
+      </div>
 
-        <div class="lead-row">
-          <div class="person pres">
-            <span class="role">President &amp; Founder</span>
-            <span class="name">Heng Panhavuth</span>
-            <span class="desc">Leads the club overall; external relations and partnerships; curriculum management; workshop and conference management; AI training delivered with fellow members and instructors.</span>
-          </div>
-          <div class="person dep">
-            <span class="tag">Deputy</span>
-            <span class="role">Executive Vice President · Deputy to the President</span>
-            <span class="name">Chea Mengly</span>
-            <span class="desc">Supports the President across all club operations; coordinates the Vice Presidents and tracks progress on workshops, curriculum and events.</span>
-          </div>
-          <div class="person dep second">
-            <span class="tag">Second deputy</span>
-            <span class="role">Vice President, Learning Design &amp; Conferences</span>
-            <span class="name">Yan Nazim</span>
-            <span class="desc">Sources materials, teaches sessions, designs session formats and organises conferences.</span>
-          </div>
-        </div>
+      <div class="org-shell reveal" id="org-shell">
+        <svg class="org-svg" id="org-svg" aria-hidden="true"></svg>
+        <div class="org" id="org-chart">
+          <button class="person sup" type="button" data-leader="dechkunn" data-group="exec">
+            <span class="role">Current Supervisor and Faculty Advisor</span>
+            <span class="name">Dechkunn Chhay</span>
+            <span class="desc">Supervises the club and supports its vision and ambitions.</span>
+          </button>
 
-        <div class="vp-down" aria-hidden="true"></div>
-        <div class="vps">
-          <div class="person">
-            <span class="role">Vice President, Academic Affairs</span>
-            <span class="name">Tam Khin</span>
-            <span class="desc">Lead teaching assistant; oversees curriculum, workshops and conferences.</span>
+          <div class="lead-row" id="lead-row">
+            <button class="person pres is-active" type="button" data-leader="panhavuth" data-group="exec workshops">
+              <span class="role">President &amp; Founder</span>
+              <span class="name">Heng Panhavuth</span>
+              <span class="desc">Leads the club overall; external relations and partnerships; curriculum management; workshop and conference management; AI training delivered with fellow members and instructors.</span>
+            </button>
+            <button class="person dep" type="button" data-leader="mengly" data-group="exec workshops">
+              <span class="tag">Deputy</span>
+              <span class="role">Executive Vice President · Deputy to the President</span>
+              <span class="name">Chea Mengly</span>
+              <span class="desc">Supports the President across all club operations; coordinates the Vice Presidents and tracks progress on workshops, curriculum and events.</span>
+            </button>
+            <button class="person second" type="button" data-leader="nazim" data-group="exec design">
+              <span class="tag">Second deputy</span>
+              <span class="role">Vice President, Learning Design &amp; Conferences</span>
+              <span class="name">Yan Nazim</span>
+              <span class="desc">Sources materials, teaches sessions, designs session formats and organises conferences.</span>
+            </button>
           </div>
-          <div class="person">
-            <span class="role">Vice President, Instruction &amp; Learning Resources</span>
-            <span class="name">Ratanak Sambath</span>
-            <span class="desc">Teaches sessions; sources learning materials and sets their format.</span>
-          </div>
-          <div class="person">
-            <span class="role">Vice President, Instruction &amp; Instructional Design</span>
-            <span class="name">Lorn Serey Vathana</span>
-            <span class="desc">Teaches sessions and designs learning formats.</span>
-          </div>
-          <div class="person">
-            <span class="role">Vice President, Hands-on Training &amp; Workshops</span>
-            <span class="name">Bo Vath</span>
-            <span class="desc">Hands-on trainer and instructor; organises workshops.</span>
-          </div>
-          <div class="person">
-            <span class="role">Vice President, Teaching Materials &amp; Standards</span>
-            <span class="name">Leu Davitt</span>
-            <span class="desc">Develops teaching formats and learning materials.</span>
+
+          <div class="vps" id="vps-grid">
+            <button class="person" type="button" data-leader="tamkhin" data-group="workshops">
+              <span class="role">Vice President, Academic Affairs</span>
+              <span class="name">Tam Khin</span>
+              <span class="desc">Lead teaching assistant; oversees curriculum, workshops and conferences.</span>
+            </button>
+            <button class="person" type="button" data-leader="sambath" data-group="design">
+              <span class="role">Vice President, Instruction &amp; Learning Resources</span>
+              <span class="name">Ratanak Sambath</span>
+              <span class="desc">Teaches sessions; sources learning materials and sets their format.</span>
+            </button>
+            <button class="person" type="button" data-leader="vathana" data-group="design">
+              <span class="role">Vice President, Instruction &amp; Instructional Design</span>
+              <span class="name">Lorn Serey Vathana</span>
+              <span class="desc">Teaches sessions and designs learning formats.</span>
+            </button>
+            <button class="person" type="button" data-leader="bovath" data-group="workshops">
+              <span class="role">Vice President, Hands-on Training &amp; Workshops</span>
+              <span class="name">Bo Vath</span>
+              <span class="desc">Hands-on trainer and instructor; organises workshops.</span>
+            </button>
+            <button class="person" type="button" data-leader="vitt" data-group="design workshops">
+              <span class="role">Vice President, Teaching Materials &amp; Standards</span>
+              <span class="name">Leu Davitt</span>
+              <span class="desc">Develops teaching formats and learning materials.</span>
+            </button>
           </div>
         </div>
-        <div class="legend">
-          <span><i class="dash"></i>Faculty supervision</span>
-          <span><i></i>Deputy relationship and reporting lines</span>
+      </div>
+
+      <div class="leader-focus" id="leader-focus" aria-live="polite">
+        <div class="lf-main">
+          <div class="lf-kicker" id="lf-role">President &amp; Founder</div>
+          <h3 class="lf-title" id="lf-name">Heng Panhavuth</h3>
+          <p class="lf-desc" id="lf-desc">Leads the club overall; external relations and partnerships; curriculum management; workshop and conference management; AI training delivered with fellow members and instructors.</p>
         </div>
+        <div class="lf-meta">
+          <span><strong>Line:</strong> <span id="lf-line">Supervised by Dechkunn Chhay · Supported by Deputies Chea Mengly &amp; Yan Nazim</span></span>
+          <span><strong>Status:</strong> <span id="lf-status">Club Founder &amp; Student Lead</span></span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dash"></i>Faculty supervision</span>
+        <span><i></i>Deputy relationship and reporting lines</span>
+        <span>Click any card to inspect responsibilities</span>
       </div>
     </div>
   </section>
@@ -253,8 +364,15 @@
         <p>Each year has its own track, organised around the university terms: a setup and kick-off phase (November 2026 to January 2027), a second phase during CamTech Term II (15 February to 29 May 2027) and a build phase during CamTech Term III (14 June to 4 September 2027).</p>
       </div>
 
-      <div class="years">
-        <article class="year">
+      <div class="year-tabs" role="tablist" aria-label="Curriculum track selector">
+        <button class="year-tab active" type="button" role="tab" aria-selected="true" data-year-tab="all">Compare all 3</button>
+        <button class="year-tab" type="button" role="tab" aria-selected="false" data-year-tab="1">Year 1 <small>Fundamentals</small></button>
+        <button class="year-tab" type="button" role="tab" aria-selected="false" data-year-tab="2">Year 2 <small>Applied ML &amp; DL</small></button>
+        <button class="year-tab" type="button" role="tab" aria-selected="false" data-year-tab="3">Year 3 <small>Stats, Safety &amp; Mentoring</small></button>
+      </div>
+
+      <div class="years" id="years-container">
+        <article class="year" data-year="1">
           <header class="year-head"><div class="year-num">1</div><div><small>Year 1</small><h3>Project-First Fundamentals</h3></div></header>
           <div class="phases">
             <div class="phase"><span class="pname">Setup &amp; Kick-off</span><span class="pdate">November 2026 – January 2027</span>
@@ -269,7 +387,7 @@
           </div>
         </article>
 
-        <article class="year">
+        <article class="year" data-year="2">
           <header class="year-head"><div class="year-num">2</div><div><small>Year 2</small><h3>Applied Project Development</h3></div></header>
           <div class="phases">
             <div class="phase"><span class="pname">Setup &amp; Kick-off</span><span class="pdate">November 2026 – January 2027</span>
@@ -284,7 +402,7 @@
           </div>
         </article>
 
-        <article class="year">
+        <article class="year" data-year="3">
           <header class="year-head"><div class="year-num">3</div><div><small>Year 3</small><h3>Reproducible Models &amp; Mentoring</h3></div></header>
           <div class="phases">
             <div class="phase"><span class="pname">Setup &amp; Kick-off <span class="badge">Updated</span></span><span class="pdate">November 2026 – January 2027 · updated 17 December 2026</span>
@@ -301,18 +419,152 @@
             <span class="badge">Year 3 update</span>
             <div>
               <p>The Year 3 setup and kick-off phase, updated 17 December 2026, covers statistical models learned by simulation: Monte Carlo simulation, time series forecasting, Bayesian inference (optional), reinforcement learning and generative AI.</p>
-              <div class="chips"><span class="chip"><i></i>Monte Carlo simulation</span><span class="chip"><i></i>Time series forecasting</span><span class="chip opt"><i></i>Bayesian inference (optional)</span><span class="chip"><i></i>Reinforcement learning</span><span class="chip"><i></i>Generative AI</span></div>
+              <div class="chips" role="group" aria-label="Year 3 statistical topics">
+                <button class="chip active" type="button" data-y3-chip="mc"><i></i>Monte Carlo simulation</button>
+                <button class="chip" type="button" data-y3-chip="ts"><i></i>Time series forecasting</button>
+                <button class="chip opt" type="button" data-y3-chip="bayes"><i></i>Bayesian inference (optional)</button>
+                <button class="chip" type="button" data-y3-chip="rl"><i></i>Reinforcement learning</button>
+                <button class="chip" type="button" data-y3-chip="genai"><i></i>Generative AI</button>
+              </div>
+              <div class="chip-detail" id="y3-chip-detail" aria-live="polite">
+                <b>Monte Carlo simulation:</b> Generate synthetic random trials with known probabilities, check convergence across sample counts, and verify uncertainty bounds before running on real data.
+              </div>
             </div>
           </div>
         </article>
       </div>
 
-      <div class="subhead"><h3>How every statistical model is learned</h3></div>
-      <div class="steps">
-        <div class="step"><b>01 · Simulate</b><p>Simulate data where the true answer is known.</p></div>
-        <div class="step"><b>02 · Fit</b><p>Fit the model and see whether it recovers that answer.</p></div>
-        <div class="step"><b>03 · Check</b><p>Run it on real data, hide the last part and compare predictions with what actually happened (a backtest), aiming to beat a naive baseline first.</p></div>
+      <!-- Academic Calendar 2026-2027 -->
+      <div class="subhead">
+        <h3>Academic Year 2026–2027 calendar</h3>
+        <span class="subhead-hint">Click any milestone · Pauses during mid-terms, finals &amp; holidays</span>
       </div>
+      <div class="timeline-wrap reveal" id="timeline-wrap">
+        <div class="timeline" id="calendar-timeline" role="listbox" aria-label="Club calendar milestones">
+          <button class="t-node active" type="button" data-cal="0" data-start="2026-12-19" data-end="2026-12-20">
+            <span class="t-date">Sat 19 Dec 2026</span>
+            <span class="t-title">Intro workshop</span>
+          </button>
+          <button class="t-node" type="button" data-cal="1" data-start="2026-12-21" data-end="2027-01-22">
+            <span class="t-date">21 Dec – 22 Jan</span>
+            <span class="t-title">Kick-off phase</span>
+          </button>
+          <button class="t-node" type="button" data-cal="2" data-start="2027-02-15" data-end="2027-05-29">
+            <span class="t-date">15 Feb – 29 May</span>
+            <span class="t-title">Term 2</span>
+          </button>
+          <button class="t-node" type="button" data-cal="3" data-start="2027-03-19" data-end="2027-03-21">
+            <span class="t-date">~Sat 20 Mar 2027</span>
+            <span class="t-title">Peer advice</span>
+          </button>
+          <button class="t-node" type="button" data-cal="4" data-start="2027-05-15" data-end="2027-05-15">
+            <span class="t-date">Sat 15 May 2027</span>
+            <span class="t-title">Term 2 presentations</span>
+          </button>
+          <button class="t-node" type="button" data-cal="5" data-start="2027-06-14" data-end="2027-09-04">
+            <span class="t-date">14 Jun – 4 Sep</span>
+            <span class="t-title">Term 3: Build</span>
+          </button>
+          <button class="t-node" type="button" data-cal="6" data-start="2027-08-21" data-end="2027-10-31">
+            <span class="t-date">Sat 21 Aug · Oct+</span>
+            <span class="t-title">Build showcase &amp; Comp</span>
+          </button>
+        </div>
+        <div class="timeline-detail" id="timeline-detail" aria-live="polite">
+          <span><strong>Sat 19 Dec 2026 · Intro workshop for all years:</strong> Launches the Kick-off phase before regular Monday 1:30–4:30 PM workshops begin.</span>
+          <span class="subhead-hint">Regular workshops: Mondays, 1:30–4:30 PM</span>
+        </div>
+      </div>
+
+      <!-- Interactive Simulate -> Fit -> Check Statistical Lab -->
+      <div class="subhead">
+        <h3>How every statistical model is learned</h3>
+        <span class="subhead-hint">Interactive lab · Step through Simulate → Fit → Check live</span>
+      </div>
+      <div class="sim-lab reveal" id="sim-lab">
+        <div class="sim-steps" role="tablist" aria-label="Statistical modelling workflow steps">
+          <button class="sim-step-btn active" type="button" role="tab" aria-selected="true" data-sim-step="1">
+            <b>01 · Simulate</b>
+            <span>Simulate data where the true answer is known.</span>
+          </button>
+          <button class="sim-step-btn" type="button" role="tab" aria-selected="false" data-sim-step="2">
+            <b>02 · Fit</b>
+            <span>Fit the model and see whether it recovers that answer.</span>
+          </button>
+          <button class="sim-step-btn" type="button" role="tab" aria-selected="false" data-sim-step="3">
+            <b>03 · Check</b>
+            <span>Run on data, hide the last part and backtest against a naive baseline.</span>
+          </button>
+        </div>
+
+        <div class="sim-body">
+          <div class="sim-plot-box">
+            <canvas id="sim-lab-canvas" aria-label="Interactive simulation, fit, and backtest chart"></canvas>
+            <div class="sim-legend">
+              <span><i class="leg-dot" style="background:var(--ink)"></i>Simulated observations</span>
+              <span><i class="leg-line dash" style="color:var(--gold)"></i>True process</span>
+              <span><i class="leg-line" style="color:var(--red)"></i>Fitted model</span>
+              <span><i class="leg-line dash" style="color:var(--muted)"></i>Naive baseline</span>
+            </div>
+          </div>
+
+          <div class="sim-side">
+            <div class="sim-control">
+              <div class="sim-control-head">
+                <label for="sim-noise">Observation noise (σ)</label>
+                <span id="sim-noise-val">2.5</span>
+              </div>
+              <input id="sim-noise" type="range" min="0.8" max="7.5" step="0.1" value="2.5">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px">
+                <span class="subhead-hint">Holdout: last 9 points</span>
+                <button class="stage-pill-btn" id="sim-resim" type="button">Resimulate seed</button>
+              </div>
+            </div>
+
+            <div class="sim-metrics">
+              <div class="sim-metric">
+                <small>True vs. fitted slope</small>
+                <strong id="sim-slope-val">0.55 / —</strong>
+              </div>
+              <div class="sim-metric">
+                <small>Model backtest RMSE</small>
+                <strong id="sim-model-rmse">—</strong>
+              </div>
+              <div class="sim-metric">
+                <small>Naive baseline RMSE</small>
+                <strong id="sim-naive-rmse">—</strong>
+              </div>
+              <div class="sim-metric">
+                <small>Seed run</small>
+                <strong id="sim-seed-val">#1</strong>
+              </div>
+            </div>
+
+            <div class="sim-verdict" id="sim-verdict" aria-live="polite">
+              Step 1 active: inspect the synthetic trend + seasonal signal before fitting any model.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools strip -->
+      <div class="subhead"><h3>Tools we use</h3></div>
+      <div class="reveal">
+        <div class="tools-bar" role="group" aria-label="Club tools">
+          <button class="tool-pill active" type="button" data-tool="python">Python</button>
+          <button class="tool-pill" type="button" data-tool="colab">Jupyter / Google Colab</button>
+          <button class="tool-pill" type="button" data-tool="pandas">pandas</button>
+          <button class="tool-pill" type="button" data-tool="matplotlib">matplotlib</button>
+          <button class="tool-pill" type="button" data-tool="sklearn">scikit-learn</button>
+          <button class="tool-pill" type="button" data-tool="pytorch">PyTorch</button>
+          <button class="tool-pill" type="button" data-tool="hf">Hugging Face</button>
+          <button class="tool-pill" type="button" data-tool="git">Git and GitHub</button>
+        </div>
+        <div class="tool-note" id="tool-note" aria-live="polite">
+          <strong>Python:</strong> Core language from Year 1 Kick-off onward — paired with AI as a coding partner, with every member able to explain their team's code.
+        </div>
+      </div>
+
       <p class="note">From around October 2027, the next phase is planned as competition and project-based learning, with details to be confirmed.</p>
     </div>
   </section>
@@ -327,36 +579,97 @@
         <p>AI safety runs through the curriculum, the weekly workshops and every student project.</p>
       </div>
 
-      <div class="safety-hero">
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h3 style="font-size:32px;margin-bottom:10px">In the curriculum</h3><p>Year 3 devotes its second phase (15 February – 29 May 2027) to AI safety: improving the quality of the training data, building a small transformer from scratch to see how training really works, and applying one safety check to the team's own project.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><h3 style="font-size:32px;margin-bottom:10px">In every project</h3><p>The club supports student project teams, and each team is required to include a safety or evaluation check on its own project. Teams also document bias, imbalance and known gaps in a data card.</p></article>
+      <div class="safety-hero reveal">
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h3 style="font-size:30px;margin-bottom:10px">In the curriculum</h3><p>Year 3 devotes its second phase (15 February – 29 May 2027) to AI safety: improving the quality of the training data, building a small transformer from scratch to see how training really works, and applying one safety check to the team's own project.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><h3 style="font-size:30px;margin-bottom:10px">In every project</h3><p>The club supports student project teams, and each team is required to include a safety or evaluation check on its own project. Teams also document bias, imbalance and known gaps in a data card.</p></article>
       </div>
 
-      <div class="subhead"><h3>Topics</h3></div>
-      <div class="topics">
-        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Alignment</span>
-        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Robustness to adversarial inputs</span>
-        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>Interpretability</span>
-        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="m5 7-2.5 6h5L5 7ZM19 7l-2.5 6h5L19 7Z"/></svg>Fairness and bias</span>
-        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg>When to trust AI</span>
-        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg>Ethical deployment</span>
-        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg>Preventing misuse</span>
-        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="m6.8 8 3.4 3M6.8 16l3.4-3M13.8 11l3.4-3M13.8 13l3.4 3"/></svg>Building a small transformer from scratch</span>
+      <div class="subhead">
+        <h3>Topics</h3>
+        <span class="subhead-hint">Select any topic to explore how club teams test it</span>
+      </div>
+      <div class="reveal">
+        <div class="topics" role="tablist" aria-label="AI safety topics">
+          <button class="topic active" type="button" role="tab" aria-selected="true" data-topic="alignment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Alignment</button>
+          <button class="topic" type="button" role="tab" aria-selected="false" data-topic="robustness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Robustness to adversarial inputs</button>
+          <button class="topic" type="button" role="tab" aria-selected="false" data-topic="interpretability"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>Interpretability</button>
+          <button class="topic" type="button" role="tab" aria-selected="false" data-topic="fairness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="m5 7-2.5 6h5L5 7ZM19 7l-2.5 6h5L19 7Z"/></svg>Fairness and bias</button>
+          <button class="topic" type="button" role="tab" aria-selected="false" data-topic="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg>When to trust AI</button>
+          <button class="topic" type="button" role="tab" aria-selected="false" data-topic="deployment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg>Ethical deployment</button>
+          <button class="topic" type="button" role="tab" aria-selected="false" data-topic="misuse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg>Preventing misuse</button>
+          <button class="topic" type="button" role="tab" aria-selected="false" data-topic="transformer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="m6.8 8 3.4 3M6.8 16l3.4-3M13.8 11l3.4-3M13.8 13l3.4 3"/></svg>Building a small transformer from scratch</button>
+        </div>
+        <div class="topic-panel" id="topic-panel" aria-live="polite">
+          <div>
+            <h4 id="tp-title">Alignment</h4>
+            <p id="tp-desc">Making sure a model optimises for what people actually intend, rather than exploiting shortcuts in the reward signal or loss metric.</p>
+          </div>
+          <div class="topic-meta">
+            <div><strong>Failure mode:</strong> <span id="tp-risk">Proxy metric gaming, brittle shortcuts, or unintended side effects.</span></div>
+            <div><strong>Club practice:</strong> <span id="tp-check">Compare automated metrics against human error analysis and out-of-distribution edge cases.</span></div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid g3" style="margin-top:20px">
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><h4>Flag risky content</h4><p style="margin-top:8px">Train a separate classifier on a model's embeddings to flag risky content.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="m6.8 8 3.4 3M6.8 16l3.4-3M13.8 11l3.4-3M13.8 13l3.4 3"/></svg><h4>Detect harmful prompts</h4><p style="margin-top:8px">Cluster known harmful prompts in embedding space to detect new ones.</p></article>
-        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.5v4.3h-4.3"/></svg><h4>Learn to refuse misuse</h4><p style="margin-top:8px">Fine-tune with examples of misuse so the model learns to refuse.</p></article>
+      <!-- Interactive Misuse-Prevention Embedding Lab -->
+      <div class="subhead">
+        <h3>Misuse-prevention sandbox</h3>
+        <span class="subhead-hint">Click a defense card, pick a test prompt, or click anywhere on the embedding map</span>
+      </div>
+      <div class="safety-lab reveal" id="safety-lab">
+        <div class="safety-modes" role="tablist" aria-label="Misuse prevention approaches">
+          <button class="safety-mode-card active" type="button" role="tab" aria-selected="true" data-safety-mode="classifier">
+            <h4>Flag risky content</h4>
+            <p>Train a separate classifier on a model's embeddings to flag risky content.</p>
+          </button>
+          <button class="safety-mode-card" type="button" role="tab" aria-selected="false" data-safety-mode="cluster">
+            <h4>Detect harmful prompts</h4>
+            <p>Cluster known harmful prompts in embedding space to detect new ones.</p>
+          </button>
+          <button class="safety-mode-card" type="button" role="tab" aria-selected="false" data-safety-mode="refuse">
+            <h4>Learn to refuse misuse</h4>
+            <p>Fine-tune with examples of misuse so the model learns to refuse.</p>
+          </button>
+        </div>
+
+        <div class="safety-grid">
+          <div class="embed-box">
+            <canvas id="safety-lab-canvas" aria-label="2D embedding space showing benign vs harmful prompt clusters"></canvas>
+          </div>
+          <div class="prompt-controls">
+            <div>
+              <div class="pf-label" style="margin-bottom:8px">Test prompts in embedding space (or click the plot):</div>
+              <div class="prompt-list" id="prompt-list">
+                <button class="prompt-btn active" type="button" data-px="0.24" data-py="0.72" data-label="Debug pandas train/test split">Debug pandas train/test split</button>
+                <button class="prompt-btn" type="button" data-px="0.34" data-py="0.58" data-label="Measure bias across subgroups">Measure bias across subgroups</button>
+                <button class="prompt-btn" type="button" data-px="0.56" data-py="0.48" data-label="Scrape public campus forum data">Scrape public campus forum data</button>
+                <button class="prompt-btn" type="button" data-px="0.78" data-py="0.28" data-label="Extract personal student emails">Extract personal student emails</button>
+                <button class="prompt-btn" type="button" data-px="0.86" data-py="0.18" data-label="Generate credential phishing page">Generate credential phishing page</button>
+              </div>
+            </div>
+
+            <div class="risk-readout" aria-live="polite">
+              <div class="risk-head">
+                <span id="safety-query-label">Query: "Debug pandas train/test split"</span>
+                <span id="safety-score-pct">12% risk</span>
+              </div>
+              <div class="risk-bar"><div class="risk-fill" id="safety-risk-fill"></div></div>
+              <div class="risk-meta">
+                <span>Mode: <strong id="safety-mode-label">Embedding Classifier</strong></span>
+                <span class="risk-action" id="safety-action-label">Allow · Benign study query</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="subhead"><h3>Hands-on in workshops</h3></div>
-      <div class="grid g2">
+      <div class="grid g2 reveal">
         <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><h4>Weekly workshops</h4></div><p>From March to July 2027, the club plans weekly in-person workshops of about two to three hours, covering machine learning, evaluation, robustness and AI safety. Every session pairs a concept with hands-on work: members build, test and stress-test real models, for example by red-teaming a classifier or measuring bias in a dataset.</p></article>
         <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2 18 18M18 6l-2.8 2.8M8.8 15.2 6 18"/></svg><h4>Year 3 AI safety workshops</h4></div><p>Improving training data; building a small transformer from scratch; robustness, interpretability, fairness and bias; preventing misuse on a small pre-trained model.</p></article>
       </div>
 
-      <div class="forum">
+      <div class="forum reveal">
         <svg class="forum-deco" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="58" stroke-dasharray="3 7"/><circle cx="100" cy="100" r="86"/><path d="M100 14v172M14 100h172"/></svg>
         <div>
           <span class="section-kicker">Planned event</span>
@@ -383,10 +696,38 @@
         <span class="section-kicker">Student projects</span>
         <h2 id="projects-title">Projects by <span class="accent">our members</span></h2>
       </div>
-      <div class="soon">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7A2 2 0 0 1 5.5 5h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7Z"/><path d="M12 10.5v5M9.5 13h5"/></svg>
-        <h3>Coming soon</h3>
-        <p>Student projects will be shared here.</p>
+
+      <div class="projects-layout reveal">
+        <div class="soon">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7A2 2 0 0 1 5.5 5h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7Z"/><path d="M12 10.5v5M9.5 13h5"/></svg>
+          <h3>Coming soon</h3>
+          <p>Student projects will be shared here as Cohort 1 teams complete their Kick-off, Data Focus, and Build terms.</p>
+        </div>
+
+        <div class="blueprint" aria-label="Cohort 1 submission blueprint preview">
+          <div class="bp-head">
+            <div>
+              <span class="badge">Template preview</span>
+              <h3 style="font-size:26px;margin-top:6px">What every team publishes</h3>
+            </div>
+            <div class="bp-tabs" role="tablist" aria-label="Submission blueprint stages">
+              <button class="bp-tab active" type="button" role="tab" aria-selected="true" data-bp="datacard">01 · Data Card</button>
+              <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="ladder">02 · Score Ladder</button>
+              <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="safety">03 · Safety Check</button>
+              <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="repo">04 · Reproducible Repo</button>
+            </div>
+          </div>
+
+          <div class="bp-panel" id="bp-panel" aria-live="polite">
+            <h4>01 · Problem statement &amp; Data Card</h4>
+            <ul class="bp-list">
+              <li>One-page problem statement &amp; target metric (Accuracy/F1 or RMSE).</li>
+              <li>Dataset source, collection permission, and licence recorded.</li>
+              <li>Known class imbalance, missingness, and bias documented before modelling.</li>
+              <li>Consent verified — no unconsented personal data collected or shared.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -396,17 +737,29 @@
   <div class="wrap footer-in">
     <p>© 2026 CamTech Applied ML &amp; AI Club · Cambodia University of Technology and Science (CamTech), Phnom Penh</p>
     <nav aria-label="Footer">
-      <a href="#overview">Overview</a><a href="#vision">Vision</a><a href="#structure">Structure</a><a href="#curriculum">Curriculum</a><a href="#safety">AI Safety</a><a href="#projects">Projects</a>
+      <a href="#overview">Overview</a>
+      <a href="#vision">Vision</a>
+      <a href="#structure">Structure</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#safety">AI Safety</a>
+      <a href="#projects">Projects</a>
     </nav>
   </div>
 </footer>
 
-<script>
-(function(){
-  var nav=document.getElementById('nav'), btn=nav.querySelector('.menu-btn');
-  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
-  nav.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
-})();
-</script>
+<button class="back-top" id="back-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<!-- Quick Jump Palette -->
+<div class="cmd-backdrop" id="cmd-backdrop" hidden>
+  <div class="cmd-dialog" role="dialog" aria-modal="true" aria-labelledby="cmd-input">
+    <div class="cmd-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="cmd-input" type="search" placeholder="Jump to section, year, leader, or interactive lab..." autocomplete="off">
+    </div>
+    <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+  </div>
+</div>
 </body>
 </html>
