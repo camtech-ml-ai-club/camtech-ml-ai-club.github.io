@@ -26,7 +26,7 @@ The club follows the CamTech academic calendar and pauses during mid-terms, fina
 | Sat 21 Aug 2027 | Build presentations and feedback |
 | From about Oct 2027 | Competitions and project-based learning (to be confirmed) |
 
-Regular sessions: workshops on Saturdays, 2:00–4:00 PM, and Q&A on Thursdays, 5:00–6:00 PM, every two weeks.
+Regular sessions: workshops on Mondays, 1:30–4:30 PM, and Q&A and follow-up whenever we can, through chat.
 
 ## Year 1: project-first fundamentals
 
