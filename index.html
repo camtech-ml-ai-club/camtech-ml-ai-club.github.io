@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CamTech Applied ML &amp; AI Club</title>
+<meta name="description" content="A student-led, project-based machine learning club at Cambodia University of Technology and Science (CamTech), Phnom Penh, Cambodia.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="CamTech Applied ML &amp; AI Club, home">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="#c8402f"/>
+        <path d="M27.5 13.2A9.5 9.5 0 1 0 27.5 26.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="27.5" cy="13.2" r="2.6" fill="#fff"/><circle cx="27.5" cy="26.8" r="2.6" fill="#fff"/>
+        <circle cx="13" cy="20" r="2.6" fill="#f6d38a"/>
+        <path d="M20 20h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="#fff"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">CamTech ML &amp; AI Club</span><span class="brand-sub">CamTech · Phnom Penh, Cambodia</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#vision">Vision</a>
+      <a href="#structure">Structure</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#safety">AI Safety</a>
+      <a href="#projects">Projects</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="#curriculum">Explore the curriculum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="deco deco-left" viewBox="0 0 150 190" fill="none" stroke="#c8402f" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+      <path d="M20 20 75 50 20 80 75 110 20 140 75 170" opacity=".8"/>
+      <path d="M75 50 130 80 75 110 130 140 75 170" opacity=".55"/>
+      <path d="M20 80 75 50M20 140 75 110M75 110 130 80M75 170 130 140" opacity=".45"/>
+      <g fill="#f8f5ef"><circle cx="20" cy="20" r="4.5"/><circle cx="75" cy="50" r="4.5"/><circle cx="20" cy="80" r="4.5"/><circle cx="130" cy="80" r="4.5"/><circle cx="75" cy="110" r="4.5"/><circle cx="20" cy="140" r="4.5"/><circle cx="130" cy="140" r="4.5"/><circle cx="75" cy="170" r="4.5"/></g>
+      <circle cx="75" cy="110" r="4.5" fill="#c8402f" stroke="none"/>
+    </svg>
+    <svg class="deco deco-right" viewBox="0 0 150 150" fill="none" stroke="#c9962f" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+      <circle cx="75" cy="75" r="22"/><circle cx="75" cy="75" r="42" stroke-dasharray="3 6"/><circle cx="75" cy="75" r="64"/>
+      <path d="M75 75 117 75M75 75 54 111.4M75 75 54 38.6" opacity=".7"/>
+      <circle cx="117" cy="75" r="5" fill="#f8f5ef"/><circle cx="54" cy="111.4" r="5" fill="#f8f5ef"/><circle cx="54" cy="38.6" r="5" fill="#f8f5ef"/>
+      <circle cx="75" cy="75" r="5" fill="#c9962f" stroke="none"/>
+      <circle cx="75" cy="11" r="4" fill="#c8402f" stroke="none"/>
+    </svg>
+    <div class="wrap">
+      <span class="hero-kicker"><b>CamTech</b> · Phnom Penh, Cambodia</span>
+      <h1 id="hero-title"><span>CamTech Applied</span><span>ML &amp; <em>AI Club</em></span></h1>
+      <p class="hero-lead">Applied machine learning, learned by building, with AI safety from the start.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#overview">Discover the club <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn btn-ghost" href="#structure">Meet the team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. OVERVIEW -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <div class="band-icon"><svg style="width:46px;height:46px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 3.5 8 12 12.5 20.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg></div>
+          <h2 id="overview-title">What is the <span class="accent">club?</span></h2>
+        </div>
+        <div>
+          <p>The CamTech Applied ML &amp; AI Club is a student-led club at Cambodia University of Technology and Science (CamTech) in Phnom Penh, run by eight student leaders and supervised by a faculty advisor.</p>
+          <p>We teach applied machine learning through a 3-year, project-based curriculum we designed ourselves, with AI safety built in from the start. Members go from their first lines of code and data cleaning to neural networks for images and text, transformers, deploying models, statistical modelling, AI safety and competitions.</p>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><b>Nov 2026</b><span>Club started</span></div>
+        <div class="fact"><b>Dec 2026</b><span>First members joined</span></div>
+        <div class="fact"><b>3 years</b><span>Project-based curriculum, one track per year</span></div>
+        <div class="fact"><b>8 leaders</b><span>Student leaders, supervised by a faculty advisor</span></div>
+      </div>
+
+      <div class="subhead"><h3>Who we are</h3></div>
+      <div class="grid g3">
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.8 4.5 4.4"/></svg><h4>Open to every year</h4><p style="margin-top:8px">Open to Year 1, Year 2 and Year 3 students, at any level. No programming experience is needed to start.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 19.5c.5-3 2.7-4.8 5.5-4.8s5 1.8 5.5 4.8M2 18.5c.3-2 1.5-3.3 3.2-3.6M22 18.5c-.3-2-1.5-3.3-3.2-3.6"/></svg><h4>Student-led</h4><p style="margin-top:8px">Run by student founders and Year 2 / Year 3 student leads. Juniors learn the fundamentals, and experienced members lead and mentor projects.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg><h4>Three learning paths</h4><p style="margin-top:8px">Each member chooses a path: Learn Machine Learning, Train Your Project Model, or Both. Members may switch path at the start of any term.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="11" rx="1.8"/><path d="M12 15v4M8.5 20.5 12 19l3.5 1.5"/><path d="M7.5 11.5 10 9l2 1.5 4-4"/></svg><h4>No exams or grades</h4><p style="margin-top:8px">Every term ends with a presentation and friendly, specific feedback.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8h5.4c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.5Z"/></svg><h4>Project first for Year 1</h4><p style="margin-top:8px">First-year students pick a project first and are then taught the fundamentals that project needs.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h4>Safety in every project</h4><p style="margin-top:8px">The club supports student project teams, and each team is required to include a safety or evaluation check on its own project.</p></article>
+      </div>
+
+      <div class="subhead"><h3>What we do</h3></div>
+      <div class="rows" role="table" aria-label="Club activities">
+        <div class="row head" role="row"><span role="columnheader">Activity</span><span role="columnheader">When</span></div>
+        <div class="row" role="row"><span class="a" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Workshops</span><span class="w" role="cell">Saturdays, 2:00–4:00 PM</span></div>
+        <div class="row" role="row"><span class="a" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 4v-4H6a2 2 0 0 1-2-2v-8Z"/><path d="M8 8h8M8 11.5h5"/></svg>Q&amp;A and follow-up sessions</span><span class="w" role="cell">Thursdays, 5:00–6:00 PM, every two weeks</span></div>
+        <div class="row" role="row"><span class="a" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 19.5c.5-3 2.7-4.8 5.5-4.8s5 1.8 5.5 4.8M2 18.5c.3-2 1.5-3.3 3.2-3.6M22 18.5c-.3-2-1.5-3.3-3.2-3.6"/></svg>Team projects</span><span class="w" role="cell">All term, in small teams</span></div>
+        <div class="row" role="row"><span class="a" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8h5.4c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.5Z"/></svg>Peer advice sessions</span><span class="w" role="cell">Once a term</span></div>
+        <div class="row" role="row"><span class="a" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="11" rx="1.8"/><path d="M12 15v4M8.5 20.5 12 19l3.5 1.5"/><path d="M7.5 11.5 10 9l2 1.5 4-4"/></svg>Presentations with feedback</span><span class="w" role="cell">End of every term</span></div>
+        <div class="row" role="row"><span class="a" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4"/><path d="M5.5 4.5h11.5l-2 4 2 4H5.5"/></svg>Competitions and hackathons</span><span class="w" role="cell">Planned entries include club teams in the ASEAN AI Hackathon, and an AI safety hackathon and competition in Phnom Penh</span></div>
+      </div>
+
+      <div class="subhead"><h3>How we work</h3></div>
+      <div class="grid g2">
+        <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.5 5l-3 14"/></svg><h4>Learn by building</h4></div><p>Every term, members build something real, and at the end of the term each team presents to the club and receives friendly, specific feedback.</p></article>
+        <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 4v-4H6a2 2 0 0 1-2-2v-8Z"/><path d="M8 8h8M8 11.5h5"/></svg><h4>Understand your code</h4></div><p>Every member must be able to explain their team's code and decisions. At each end-of-term presentation any team member may be asked to explain part of the code or a choice the team made.</p></article>
+        <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7.5" width="16" height="11.5" rx="3"/><path d="M12 4v3.5M9 12.5v1.5M15 12.5v1.5M9.5 16.5h5"/><circle cx="12" cy="3.5" r=".8" fill="currentColor"/></svg><h4>Use AI honestly</h4></div><p>Members are encouraged to use AI agents as study and coding partners, as long as they understand and can explain what they build. Each team keeps an AI-use log.</p></article>
+        <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><h4>Respect data</h4></div><p>Teams use only data they have permission to use, record the source and licence, do not collect or share personal data without consent, and document bias, imbalance and known gaps in a data card.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. VISION AND PURPOSE -->
+  <section class="section alt" id="vision" aria-labelledby="vision-title">
+    <div class="wrap">
+      <div class="section-head">
+        <svg class="section-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24s7-11 18-11 18 11 18 11-7 11-18 11S6 24 6 24Z"/><circle cx="24" cy="24" r="5"/></svg>
+        <span class="section-kicker">Vision and purpose</span>
+        <h2 id="vision-title">Safety as part of <span class="accent">building AI</span></h2>
+      </div>
+      <p class="pull">“Our aim, as future AI engineers, is that Cambodia's next generation treats safety as part of building AI, <em>not an afterthought</em>.”</p>
+
+      <div class="subhead"><h3>Why the club exists</h3></div>
+      <div class="grid g3">
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.8v13.7c3.5-.3 6 .2 8 1.7 2-1.5 4.5-2 8-1.7V4.8c-3.5-.3-6 .2-8 1.7Z"/><path d="M12 6.5v13.7"/></svg><h4>Theory without practice</h4><p style="margin-top:8px">CamTech students learn AI and machine learning in theory, but there are few chances to apply them to real problems. The club gives students a place to practise the full applied machine learning workflow, from collecting and labelling data to building and testing a model for a specific task.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg><h4>Wanting to build, without a starting point</h4><p style="margin-top:8px">Many students want to build real machine learning projects but do not know where to start or who to ask. The club is a structured space where senior students guide juniors through a real project, from the data to a working model.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h4>AI safety rarely in the coursework</h4><p style="margin-top:8px">Cambodia is training a growing group of AI engineers, and AI safety is rarely part of their coursework. Future engineers can learn to build AI systems without learning how those systems can fail or how to make them safer.</p></article>
+      </div>
+
+      <div class="subhead"><h3>Founded to learn by building</h3></div>
+      <div class="band" style="padding-top:48px;padding-bottom:48px">
+        <div><h3 style="font-size:34px">Founded in 2026</h3></div>
+        <div>
+          <p>The club was founded in 2026 by Heng Panhavuth (Founder) with co-founders Mengly and Nazim. It was created to give students a place to learn applied machine learning by building it: members work on real-world problems and create projects that strengthen their portfolios, while also learning how AI is fundamentally built and how it has evolved.</p>
+          <p>The founding team designed the club's own 3-year, project-based curriculum, from Python and data analysis to deep learning and MLOps, with AI safety built in from the start.</p>
+        </div>
+      </div>
+
+      <div class="subhead"><h3>Our objectives</h3></div>
+      <div class="g2 grid" style="align-items:start">
+        <ol class="obj">
+          <li>Teach practical data labelling and dataset-building skills.</li>
+          <li>Train members to build, evaluate and improve task-specific models.</li>
+          <li>Help every member complete a project each term for their portfolio.</li>
+          <li>Build understanding of how AI works and how it developed.</li>
+          <li>Create mentorship in which senior members guide junior students.</li>
+        </ol>
+        <div class="grid">
+          <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.8 4.5 4.4"/></svg><h4>Who the club is for</h4></div><p>The club is open to students interested in AI and machine learning at any level. Juniors learn the fundamentals, and experienced members lead and mentor projects.</p></article>
+          <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4"/><path d="M5.5 4.5h11.5l-2 4 2 4H5.5"/></svg><h4>Project ownership</h4></div><p>Members own their own projects, and team projects are credited to every contributor.</p></article>
+        </div>
+      </div>
+
+      <div class="subhead"><h3>Three learning paths</h3></div>
+      <table class="paths">
+        <thead><tr><th>Path</th><th>Who it is for</th><th>What members do</th></tr></thead>
+        <tbody>
+          <tr><td>Learn Machine Learning</td><td>Members with no project of their own yet</td><td>Follow the year curriculum and all workshops, practising on a dataset provided by the leads or a public one.</td></tr>
+          <tr><td>Train Your Project Model</td><td>Members who already have a project and data, for example from an internship or a course</td><td>Attend the workshops and use the Thursday Q&amp;A sessions as trainer time on their own data and model.</td></tr>
+          <tr class="rec"><td>Both (recommended)</td><td>Most members</td><td>Follow the curriculum and apply each topic directly to their own project.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. CLUB STRUCTURE -->
+  <section class="section" id="structure" aria-labelledby="structure-title">
+    <div class="wrap">
+      <div class="section-head">
+        <svg class="section-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="5" width="12" height="9" rx="2"/><rect x="5" y="34" width="12" height="9" rx="2"/><rect x="31" y="34" width="12" height="9" rx="2"/><path d="M24 14v10M11 34v-10h26v10"/></svg>
+        <span class="section-kicker">Club structure</span>
+        <h2 id="structure-title">Eight student leaders, <span class="accent">one faculty advisor</span></h2>
+        <p>The club is run by eight student leaders: a President and Founder, two deputies, Mengly and Nazim, and the Vice Presidents. They are supervised by the club's faculty advisor.</p>
+      </div>
+
+      <div class="org">
+        <div class="person sup">
+          <span class="role">Current Supervisor and Faculty Advisor</span>
+          <span class="name">Dechkunn Chhay</span>
+          <span class="desc">Supervises the club and supports its vision and ambitions.</span>
+        </div>
+        <div class="vline" aria-hidden="true"></div>
+
+        <div class="lead-row">
+          <div class="person pres">
+            <span class="role">President &amp; Founder</span>
+            <span class="name">Heng Panhavuth</span>
+            <span class="desc">Leads the club overall; external relations and partnerships; curriculum management; workshop and conference management; AI training delivered with fellow members and instructors.</span>
+          </div>
+          <span class="deputy-link">Deputy</span>
+          <div class="person dep">
+            <span class="tag">Deputy</span>
+            <span class="role">Executive Vice President · Deputy to the President</span>
+            <span class="name">Mengly</span>
+            <span class="desc">Supports the President across all club operations; coordinates the Vice Presidents and tracks progress on workshops, curriculum and events.</span>
+          </div>
+        </div>
+
+        <div class="vp-down" aria-hidden="true"></div>
+        <div class="vps">
+          <div class="person second">
+            <span class="tag">Second deputy</span>
+            <span class="role">Vice President, Learning Design &amp; Conferences</span>
+            <span class="name">Nazim</span>
+            <span class="desc">Sources materials, teaches sessions, designs session formats and organises conferences.</span>
+          </div>
+          <div class="person">
+            <span class="role">Vice President, Academic Affairs</span>
+            <span class="name">Tam Khin</span>
+            <span class="desc">Lead teaching assistant; oversees curriculum, workshops and conferences.</span>
+          </div>
+          <div class="person">
+            <span class="role">Vice President, Instruction &amp; Learning Resources</span>
+            <span class="name">Sambath</span>
+            <span class="desc">Teaches sessions; sources learning materials and sets their format.</span>
+          </div>
+          <div class="person">
+            <span class="role">Vice President, Instruction &amp; Instructional Design</span>
+            <span class="name">Lorn Serey Vathana</span>
+            <span class="desc">Teaches sessions and designs learning formats.</span>
+          </div>
+          <div class="person">
+            <span class="role">Vice President, Hands-on Training &amp; Workshops</span>
+            <span class="name">Bo Vath</span>
+            <span class="desc">Hands-on trainer and instructor; organises workshops.</span>
+          </div>
+          <div class="person">
+            <span class="role">Vice President, Teaching Materials &amp; Standards</span>
+            <span class="name">Vitt</span>
+            <span class="desc">Develops teaching formats and learning materials.</span>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="dash"></i>Faculty supervision</span>
+          <span><i></i>Deputy relationship and reporting lines</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CURRICULUM -->
+  <section class="section alt" id="curriculum" aria-labelledby="curriculum-title">
+    <div class="wrap">
+      <div class="section-head">
+        <svg class="section-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12c6-2 11-1 16 2 5-3 10-4 16-2v26c-6-2-11-1-16 2-5-3-10-4-16-2V12Z"/><path d="M24 14v26"/></svg>
+        <span class="section-kicker">Curriculum</span>
+        <h2 id="curriculum-title">Three years, <span class="accent">term by term</span></h2>
+        <p>Each year has its own track, organised around the university terms: a setup and kick-off phase (November 2026 to January 2027), a second phase during CamTech Term II (15 February to 29 May 2027) and a build phase during CamTech Term III (14 June to 4 September 2027).</p>
+      </div>
+
+      <div class="years">
+        <article class="year">
+          <header class="year-head"><div class="year-num">1</div><div><small>Year 1</small><h3>Project-First Fundamentals</h3></div></header>
+          <div class="phases">
+            <div class="phase"><span class="pname">Setup &amp; Kick-off</span><span class="pdate">November 2026 – January 2027</span>
+              <ul><li>Form teams and pick a project and dataset.</li><li>Python, pandas and notebook basics, with AI as a coding partner.</li><li>A brief machine learning introduction with one or two models that match the project and data.</li><li>Train one baseline model and learn one metric to score it: accuracy or F1 for classification, RMSE for regression.</li><li>Draw the pipeline on one page and present it.</li></ul>
+              <div class="out"><b>Expected output:</b> a one-page problem statement, a dataset with its source recorded, one baseline model with its score, and a presentation.</div></div>
+            <div class="phase"><span class="pname">Data Focus</span><span class="pdate">15 February – 29 May 2027</span>
+              <ul><li>Supervised and unsupervised learning, regression and classification.</li><li>Exploratory data analysis and data work: cleaning, duplicates, outliers and missing data.</li><li>The train/test split and data leakage.</li><li>Improve the project model and present it.</li></ul>
+              <div class="out"><b>Expected output:</b> a clean dataset with a data card, a before/after score against the Term 1 baseline, and a presentation.</div></div>
+            <div class="phase"><span class="pname">Build: How to Improve Model Accuracy</span><span class="pdate">14 June – 4 September 2027</span>
+              <ul><li>Cross-validation and overfitting.</li><li>Feature engineering on their data.</li><li>Out-of-fold predictions and a meta learner (stacking).</li><li>Automated supervised and unsupervised machine learning.</li><li>A short new project, presented at the end of the term.</li></ul>
+              <div class="out"><b>Expected output:</b> a score ladder for the project (baseline, feature engineering, stacking, then the automated run), all measured with the same cross-validation.</div></div>
+          </div>
+        </article>
+
+        <article class="year">
+          <header class="year-head"><div class="year-num">2</div><div><small>Year 2</small><h3>Applied Project Development</h3></div></header>
+          <div class="phases">
+            <div class="phase"><span class="pname">Setup &amp; Kick-off</span><span class="pdate">November 2026 – January 2027</span>
+              <ul><li>Regression, classification, loss functions and gradient descent, plus L1/L2 regularisation.</li><li>Evaluation metrics and cross-validation.</li><li>Each team chooses a project and presents it.</li><li>A brief on automated supervised and unsupervised machine learning, for this first generation of the club.</li></ul>
+              <div class="out"><b>Expected output:</b> regression, classification, loss functions and gradient descent applied to the project, a cross-validated score, and a presentation.</div></div>
+            <div class="phase"><span class="pname">Neural Networks</span><span class="pdate">15 February – 29 May 2027</span>
+              <ul><li>Activation functions and backpropagation, calculated by hand on a small network.</li><li>Dropout, batch normalisation, early stopping, and optimisers such as Adam.</li><li>CNNs for images and RNNs for sequences; autoencoders optional.</li><li>Each team picks computer vision or text classification and is introduced to pre-trained models.</li></ul>
+              <div class="out"><b>Expected output:</b> neural networks applied to the project, for text classification or computer vision, and a presentation.</div></div>
+            <div class="phase"><span class="pname">Build</span><span class="pdate">14 June – 4 September 2027</span>
+              <ul><li>Transformers and attention, and state-of-the-art embedding tools.</li><li>Pre-training versus fine-tuning.</li><li>Fine-tune a pre-trained model, ensemble or stack models, and carry out error analysis.</li><li>MLOps basics for deployment and monitoring.</li><li>Reinforcement learning as optional self-study.</li></ul>
+              <div class="out"><b>Expected output:</b> what the team has learned applied to its project or a competition, presented with its approach.</div></div>
+          </div>
+        </article>
+
+        <article class="year">
+          <header class="year-head"><div class="year-num">3</div><div><small>Year 3</small><h3>Reproducible Models &amp; Mentoring</h3></div></header>
+          <div class="phases">
+            <div class="phase"><span class="pname">Setup &amp; Kick-off <span class="badge">Updated</span></span><span class="pdate">November 2026 – January 2027 · updated 17 December 2026</span>
+              <ul><li>Automated supervised and unsupervised learning, for this first generation of the club.</li><li>Trainers help teams train models for their specific projects.</li><li>Anyone without a machine learning background goes through the intensive machine learning track.</li><li>Statistical models, learned by simulation first: Monte Carlo simulation, time series forecasting, Bayesian inference (optional), reinforcement learning and generative AI.</li><li>Hidden Markov models, Gaussian processes and Monte Carlo Tree Search are optional reading.</li></ul>
+              <div class="out"><b>Expected output:</b> a model trained for the project with help from trainers, and one simulation or forecast with a backtest against a naive baseline.</div></div>
+            <div class="phase"><span class="pname">AI Safety</span><span class="pdate">15 February – 29 May 2027</span>
+              <ul><li>Bridge first (first generation only): a short recap of neural networks and transformers.</li><li>Improve the quality of the training data, and build a small transformer from scratch.</li><li>AI safety topics: alignment, preventing misuse, robustness, interpretability, fairness and bias, when to trust AI, and ethical deployment.</li><li>Preventing misuse with embedding classifiers, clustering harmful prompts, and fine-tuning to refuse misuse.</li></ul>
+              <div class="out"><b>Expected output:</b> a small transformer built from scratch, and one safety check applied to the team's own project (a bias check, an adversarial test or a misuse filter).</div></div>
+            <div class="phase"><span class="pname">Build: Competition, Reproducibility and Mentoring</span><span class="pdate">14 June – 4 September 2027</span>
+              <ul><li>Compete and join hackathons, and train the best model possible, including AI safety.</li><li>No new teaching this term; this is where Reproducible Models &amp; Mentoring is delivered.</li></ul>
+              <div class="out"><b>Expected output:</b> one competition or hackathon entry with a short write-up; the best model made reproducible (code on GitHub, fixed random seed, requirements file and README); one check-in with a Year 1 team on its Term 3 build.</div></div>
+          </div>
+          <div class="updated">
+            <span class="badge">Year 3 update</span>
+            <div>
+              <p>The Year 3 setup and kick-off phase, updated 17 December 2026, covers statistical models learned by simulation: Monte Carlo simulation, time series forecasting, Bayesian inference (optional), reinforcement learning and generative AI.</p>
+              <div class="chips"><span class="chip"><i></i>Monte Carlo simulation</span><span class="chip"><i></i>Time series forecasting</span><span class="chip opt"><i></i>Bayesian inference (optional)</span><span class="chip"><i></i>Reinforcement learning</span><span class="chip"><i></i>Generative AI</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="subhead"><h3>How every statistical model is learned</h3></div>
+      <div class="steps">
+        <div class="step"><b>01 · Simulate</b><p>Simulate data where the true answer is known.</p></div>
+        <div class="step"><b>02 · Fit</b><p>Fit the model and see whether it recovers that answer.</p></div>
+        <div class="step"><b>03 · Check</b><p>Run it on real data, hide the last part and compare predictions with what actually happened (a backtest), aiming to beat a naive baseline first.</p></div>
+      </div>
+      <p class="note">From around October 2027, the next phase is planned as competition and project-based learning, with details to be confirmed.</p>
+    </div>
+  </section>
+
+  <!-- 5. AI SAFETY -->
+  <section class="section" id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <div class="section-head">
+        <svg class="section-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 9 11v10c0 9 6.2 16.5 15 21 8.8-4.5 15-12 15-21V11L24 5Z"/><path d="m17.5 23.5 4.5 4.5 8.5-9"/></svg>
+        <span class="section-kicker">AI safety</span>
+        <h2 id="safety-title">Built in <span class="accent">from the start</span></h2>
+        <p>AI safety runs through the curriculum, the weekly workshops and every student project.</p>
+      </div>
+
+      <div class="safety-hero">
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h3 style="font-size:32px;margin-bottom:10px">In the curriculum</h3><p>Year 3 devotes its second phase (15 February – 29 May 2027) to AI safety: improving the quality of the training data, building a small transformer from scratch to see how training really works, and applying one safety check to the team's own project.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><h3 style="font-size:32px;margin-bottom:10px">In every project</h3><p>The club supports student project teams, and each team is required to include a safety or evaluation check on its own project. Teams also document bias, imbalance and known gaps in a data card.</p></article>
+      </div>
+
+      <div class="subhead"><h3>Topics</h3></div>
+      <div class="topics">
+        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Alignment</span>
+        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Robustness to adversarial inputs</span>
+        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>Interpretability</span>
+        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="m5 7-2.5 6h5L5 7ZM19 7l-2.5 6h5L19 7Z"/></svg>Fairness and bias</span>
+        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2L15 9Z"/></svg>When to trust AI</span>
+        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg>Ethical deployment</span>
+        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg>Preventing misuse</span>
+        <span class="topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="m6.8 8 3.4 3M6.8 16l3.4-3M13.8 11l3.4-3M13.8 13l3.4 3"/></svg>Building a small transformer from scratch</span>
+      </div>
+
+      <div class="grid g3" style="margin-top:20px">
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><h4>Flag risky content</h4><p style="margin-top:8px">Train a separate classifier on a model's embeddings to flag risky content.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="m6.8 8 3.4 3M6.8 16l3.4-3M13.8 11l3.4-3M13.8 13l3.4 3"/></svg><h4>Detect harmful prompts</h4><p style="margin-top:8px">Cluster known harmful prompts in embedding space to detect new ones.</p></article>
+        <article class="card card-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.5v4.3h-4.3"/></svg><h4>Learn to refuse misuse</h4><p style="margin-top:8px">Fine-tune with examples of misuse so the model learns to refuse.</p></article>
+      </div>
+
+      <div class="subhead"><h3>Hands-on in workshops</h3></div>
+      <div class="grid g2">
+        <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><h4>Weekly workshops</h4></div><p>From March to July 2027, the club plans weekly in-person workshops of about two to three hours, covering machine learning, evaluation, robustness and AI safety. Every session pairs a concept with hands-on work: members build, test and stress-test real models, for example by red-teaming a classifier or measuring bias in a dataset.</p></article>
+        <article class="card"><div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2 18 18M18 6l-2.8 2.8M8.8 15.2 6 18"/></svg><h4>Year 3 AI safety workshops</h4></div><p>Improving training data; building a small transformer from scratch; robustness, interpretability, fairness and bias; preventing misuse on a small pre-trained model.</p></article>
+      </div>
+
+      <div class="forum">
+        <svg class="forum-deco" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="58" stroke-dasharray="3 7"/><circle cx="100" cy="100" r="86"/><path d="M100 14v172M14 100h172"/></svg>
+        <div>
+          <span class="section-kicker">Planned event</span>
+          <h3>AI safety student forum</h3>
+          <p>The club plans a one-day AI safety student forum in Phnom Penh, to be held on multiple occasions. It is planned to be open to students from CamTech and other universities in Phnom Penh, with talks and panels from local practitioners and invited speakers, member project presentations, and an AI safety discussion session.</p>
+        </div>
+        <ul class="benefits">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span><b>Starting the conversation</b>A wider AI safety conversation among Cambodian students.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span><b>Beyond CamTech</b>Open to students from other universities in Phnom Penh.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span><b>Learning from practitioners</b>Talks and panels from local practitioners and invited speakers.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span><b>A stage for student projects</b>Teams present their work, including their safety evaluations.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span><b>Discussion and exchange</b>Participants share perspectives and experience.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span><b>Continued access</b>Recording and livestreaming so sessions can be shared afterwards.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. STUDENT PROJECTS -->
+  <section class="section alt" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <svg class="section-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15a3 3 0 0 1 3-3h9l4 5h17a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V15Z"/><path d="M24 23v9M19.5 27.5h9"/></svg>
+        <span class="section-kicker">Student projects</span>
+        <h2 id="projects-title">Projects by <span class="accent">our members</span></h2>
+      </div>
+      <div class="soon">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7A2 2 0 0 1 5.5 5h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7Z"/><path d="M12 10.5v5M9.5 13h5"/></svg>
+        <h3>Coming soon</h3>
+        <p>Student projects will be shared here.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>© 2026 CamTech Applied ML &amp; AI Club · Cambodia University of Technology and Science (CamTech), Phnom Penh</p>
+    <nav aria-label="Footer">
+      <a href="#overview">Overview</a><a href="#vision">Vision</a><a href="#structure">Structure</a><a href="#curriculum">Curriculum</a><a href="#safety">AI Safety</a><a href="#projects">Projects</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'), btn=nav.querySelector('.menu-btn');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
+  nav.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
+})();
+</script>
+</body>
+</html>
